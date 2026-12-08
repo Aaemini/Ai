@@ -1,0 +1,16 @@
+# Smart Dukaan AI — CP Plus CP-E35A (direct IP/Wi-Fi camera)
+# Copy to mediamtx.yml, then replace the three placeholders below.
+# Keep mediamtx.yml private: it contains camera credentials.
+logLevel: info
+rtsp: yes
+webrtc: yes
+webrtcAddress: :8889
+webrtcLocalUDPAddress: :8189
+# Local-only relay. No cloud forwarding and no recording.
+paths:
+  camera:
+    # CP-E35A RTSP format reported working with VLC/ONVIF Device Manager:
+    # rtsp://USER:PASSWORD@CAMERA_IP:5543/live/channel1
+    # Confirm the port/path in VLC for your firmware before starting MediaMTX.
+    source: rtsp://CAMERA_USER:CAMERA_PASSWORD@192.168.1.50:5543/live/channel1
+    sourceOnDemand: yes
